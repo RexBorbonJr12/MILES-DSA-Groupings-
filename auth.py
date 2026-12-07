@@ -5,7 +5,7 @@ import secrets
 import hashlib
 import smtplib
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from functools import wraps
 from pathlib import Path
@@ -206,7 +206,7 @@ def init_auth(app):
                     generate_password_hash(admin_password),
                     "Site Safety",
                     "System Administrator",
-                    datetime.utcnow().isoformat()
+                    datetime.now(timezone.utc).isoformat()
                 ))
 
     # Register authentication routes
@@ -400,7 +400,7 @@ def signup():
         ).hexdigest()
 
         expires = (
-            datetime.utcnow() + timedelta(minutes=30)
+            datetime.now(timezone.utc) + timedelta(minutes=30)
         ).isoformat()
 
         # =================================
@@ -439,7 +439,7 @@ def signup():
                     position,
                     token_hash,
                     expires,
-                    datetime.utcnow().isoformat()
+                    datetime.now(timezone.utc).isoformat()
                 ))
 
         except sqlite3.IntegrityError:
@@ -543,9 +543,12 @@ def verify_email(token):
                 url_for("auth.login")
             )
 
-        if datetime.fromisoformat(
-            expires_value
-        ) < datetime.utcnow():
+        expires_at = datetime.fromisoformat(expires_value)
+
+        if expires_at.tzinfo is None:
+            expires_at = expires_at.replace(tzinfo=timezone.utc)
+
+        if expires_at < datetime.now(timezone.utc):
 
             flash(
                 "Verification link expired. Please register again "
