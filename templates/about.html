@@ -1,0 +1,352 @@
+
+{% extends 'base.html' %}
+
+{% block title %}MILES — About the System{% endblock %}
+
+{% block page_css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/about.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADING -->
+<section class="page-heading about-heading">
+    <div>
+        <div class="eyebrow">SYSTEM PROFILE / 05</div>
+
+        <h1>
+            ABOUT <em>MILES</em>
+        </h1>
+
+        <p>
+            Machine Intelligence Learning ESP32 Based System
+        </p>
+    </div>
+
+    <div class="about-heading-icon">
+        M
+    </div>
+</section>
+
+
+<!-- PROJECT HERO -->
+<section class="about-hero panel">
+
+    <div class="about-hero-grid"></div>
+
+    <div class="about-hero-content">
+
+        <span class="about-label">
+            <span class="about-label-dot"></span>
+            PROJECT CONCEPT
+        </span>
+
+        <h2>
+            Organized alerts.<br>
+            <em>Safer site awareness.</em>
+        </h2>
+
+        <p>
+            MILES is a proposed queue-based air-quality alert and
+            safety response management system for construction sites.
+            It demonstrates how incoming alert records can be
+            organized and processed in their order of arrival.
+        </p>
+
+        <div class="about-hero-tags">
+            <span>ENVIRONMENTAL MONITORING</span>
+            <span>QUEUE MANAGEMENT</span>
+            <span>CONSTRUCTION SAFETY</span>
+        </div>
+
+    </div>
+
+    <div class="about-hero-mark">
+        <div class="about-mark-ring">
+            <span>M</span>
+        </div>
+
+        <small>
+            MILES<br>
+            SYSTEM CORE
+        </small>
+    </div>
+
+    <div class="about-hero-footer">
+        <span>PROJECT / MILES-01</span>
+        <span>QUEUE-BASED PROTOTYPE</span>
+    </div>
+
+</section>
+
+
+<!-- CORE DATA STRUCTURE -->
+<section class="about-section">
+
+    <div class="about-section-heading">
+        <div>
+            <span class="section-kicker">
+                01 / CORE DATA STRUCTURE
+            </span>
+
+            <h2>First In, <em>First Out.</em></h2>
+
+            <p>
+                The queue organizes alert records by arrival order.
+            </p>
+        </div>
+
+        <span class="about-section-number">01</span>
+    </div>
+
+
+    <article class="panel fifo-about-panel">
+
+        <div class="fifo-about-top">
+            <span class="about-label">
+                LINKED-LIST QUEUE
+            </span>
+
+            <span class="fifo-about-chip">
+                FIFO PRINCIPLE
+            </span>
+        </div>
+
+
+        <div class="fifo-about-visual">
+
+            <div class="fifo-about-end">
+                <span>FRONT</span>
+                <small>REMOVE</small>
+            </div>
+
+            <div class="fifo-about-node">
+                <small>ALERT A</small>
+                <b>HIGH</b>
+                <span>Oldest record</span>
+            </div>
+
+            <div class="fifo-about-arrow">→</div>
+
+            <div class="fifo-about-node">
+                <small>ALERT B</small>
+                <b>MODERATE</b>
+                <span>Next record</span>
+            </div>
+
+            <div class="fifo-about-arrow">→</div>
+
+            <div class="fifo-about-node">
+                <small>ALERT C</small>
+                <b>LOW</b>
+                <span>Latest record</span>
+            </div>
+
+            <div class="fifo-about-end rear">
+                <span>REAR</span>
+                <small>INSERT</small>
+            </div>
+
+        </div>
+
+
+        <div class="fifo-about-description">
+            <div>
+                <span class="fifo-description-icon">01</span>
+
+                <p>
+                    <b>Enqueue</b>
+                    <small>
+                        A new alert is added at the REAR of the queue.
+                    </small>
+                </p>
+            </div>
+
+            <div>
+                <span class="fifo-description-icon">02</span>
+
+                <p>
+                    <b>Dequeue</b>
+                    <small>
+                        The oldest pending alert is removed from the FRONT.
+                    </small>
+                </p>
+            </div>
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- SYSTEM FEATURES -->
+<section class="about-section">
+
+    <div class="about-section-heading">
+        <div>
+            <span class="section-kicker">
+                02 / SYSTEM CAPABILITIES
+            </span>
+
+            <h2>Built to <em>Organize.</em></h2>
+
+            <p>
+                The main functions demonstrated by the MILES prototype.
+            </p>
+        </div>
+
+        <span class="about-section-number">02</span>
+    </div>
+
+
+    <div class="about-feature-grid">
+
+        <article class="panel about-feature-card">
+            <div class="about-feature-icon">⌁</div>
+
+            <span class="about-feature-index">FEATURE / 01</span>
+
+            <h3>Alert Management</h3>
+
+            <p>
+                Register alert records with a zone, classification,
+                sample index, timestamp, and safety remark.
+            </p>
+
+            <a href="{{ url_for('alerts') }}">
+                OPEN ALERT CENTER <span>↗</span>
+            </a>
+        </article>
+
+
+        <article class="panel about-feature-card">
+            <div class="about-feature-icon">→</div>
+
+            <span class="about-feature-index">FEATURE / 02</span>
+
+            <h3>Queue Processing</h3>
+
+            <p>
+                View pending records and demonstrate FIFO processing
+                using a linked-list queue.
+            </p>
+
+            <a href="{{ url_for('queue_page') }}">
+                VIEW QUEUE SYSTEM <span>↗</span>
+            </a>
+        </article>
+
+
+        <article class="panel about-feature-card">
+            <div class="about-feature-icon">⌖</div>
+
+            <span class="about-feature-index">FEATURE / 03</span>
+
+            <h3>Site Zones</h3>
+
+            <p>
+                View the illustrative construction-site sectors
+                and their sample air-quality records.
+            </p>
+
+            <a href="{{ url_for('zones') }}">
+                EXPLORE SITE ZONES <span>↗</span>
+            </a>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- SYSTEM INFORMATION -->
+<section class="about-section">
+
+    <div class="about-section-heading">
+        <div>
+            <span class="section-kicker">
+                03 / SYSTEM INFORMATION
+            </span>
+
+            <h2>Project <em>Overview.</em></h2>
+        </div>
+
+        <span class="about-section-number">03</span>
+    </div>
+
+
+    <div class="about-info-grid">
+
+        <article class="panel about-info-card">
+            <span>PROJECT NAME</span>
+            <strong>MILES</strong>
+            <p>
+                Machine Intelligence Learning ESP32 Based System
+            </p>
+        </article>
+
+        <article class="panel about-info-card">
+            <span>DATA STRUCTURE</span>
+            <strong>Queue</strong>
+            <p>
+                Linked-list implementation using FIFO
+            </p>
+        </article>
+
+        <article class="panel about-info-card">
+            <span>DEVELOPMENT PLATFORM</span>
+            <strong>Flask</strong>
+            <p>
+                Python-based web application prototype
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- PROTOTYPE NOTICE -->
+<section class="about-prototype">
+
+    <div class="prototype-icon">!</div>
+
+    <div>
+        <span class="about-label">
+            PROTOTYPE NOTICE
+        </span>
+
+        <h3>Demonstration system only.</h3>
+
+        <p>
+            This website currently uses illustrative sample records.
+            It is not connected to ESP32 sensors and does not provide
+            validated air-quality measurements or certified safety
+            monitoring. Actual sensor integration and testing are
+            required before operational use.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- PAGE FOOTER -->
+<footer class="about-page-footer">
+    <span>
+        MILES <i></i> QUEUE-BASED AIR QUALITY ALERT SYSTEM
+    </span>
+
+    <span>
+        DEMO DATA / PROTOTYPE
+    </span>
+</footer>
+
+{% endblock %}
+
+
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/about.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,637 @@
+
+{% extends 'base.html' %}
+
+{% block title %}MILES — Dashboard{% endblock %}
+
+{% block page_css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+
+
+<!-- EMPLOYEE WELCOME PANEL -->
+<section class="employee-welcome">
+
+    <div class="employee-welcome-left">
+
+        <div class="employee-avatar">
+            {{ session.get('employee_name', 'E')[0] | upper }}
+        </div>
+
+        <div class="employee-welcome-info">
+
+            <span class="employee-welcome-label">
+                EMPLOYEE SESSION / ACTIVE
+            </span>
+
+            <h2>
+                Welcome back,
+                <em>{{ session.get('employee_name', 'Employee') }}</em>
+            </h2>
+
+            <div class="employee-meta">
+                <span>
+                    {{ session.get('employee_no', 'N/A') }}
+                </span>
+
+                <i></i>
+
+                <span>
+                    {{ session.get('employee_position', 'Employee') }}
+                </span>
+
+                <i></i>
+
+                <span>
+                    {{ session.get('employee_department', 'MILES') }}
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+   <form
+    action="{{ url_for('auth.logout') }}"
+    method="POST"
+    class="employee-logout"
+>
+    <button type="submit" class="employee-logout-btn">
+        <span>LOG OUT</span>
+        <b>↗</b>
+    </button>
+</form>
+
+</section>
+
+
+<!-- HERO BANNER -->
+<section class="hero-banner">
+
+    <div class="hero-grid"></div>
+
+    <div class="hero-copy">
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            CONSTRUCTION ENVIRONMENTAL SYSTEM
+        </div>
+
+        <h1>
+            THE AIR<br>
+            <em>WE BUILD IN.</em>
+        </h1>
+
+        <p>
+            Intelligent air-quality monitoring and organized safety
+            alerts for construction environments.
+        </p>
+
+        <div class="hero-tags">
+            <span>MONITOR</span>
+            <b>·</b>
+            <span>ORGANIZE</span>
+            <b>·</b>
+            <span>PROTECT</span>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="sun-halo"></div>
+
+        <div class="crane crane-one">
+            <i></i>
+            <b></b>
+        </div>
+
+        <div class="crane crane-two">
+            <i></i>
+            <b></b>
+        </div>
+
+        <div class="building">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="hero-scan"></div>
+
+        <div class="hero-caption">
+            SITE SECTOR 07
+            <span>•</span>
+            MONITORING ACTIVE
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+<section class="stat-grid">
+
+    <!-- AIR INDEX -->
+    <article class="stat-card">
+
+        <div class="stat-icon cyan">≋</div>
+
+        <div>
+            <small>DEMO AIR INDEX</small>
+
+            <strong>
+                48
+                <span class="pill good">LOW</span>
+            </strong>
+
+            <p>Illustrative reading</p>
+        </div>
+
+        <div class="sparkline">⌁⌁⌁</div>
+
+    </article>
+
+
+    <!-- PENDING ALERTS -->
+    <article class="stat-card">
+
+        <div class="stat-icon pink">⚠</div>
+
+        <div>
+            <small>PENDING ALERTS</small>
+
+            <strong id="pending-count">
+                {{ pending }}
+            </strong>
+
+            <p>Waiting in FIFO queue</p>
+        </div>
+
+        <a
+            class="stat-action"
+            href="{{ url_for('queue_page') }}"
+        >
+            VIEW QUEUE ↗
+        </a>
+
+    </article>
+
+
+    <!-- MONITORED ZONES -->
+    <article class="stat-card">
+
+        <div class="stat-icon amber">▤</div>
+
+        <div>
+            <small>MONITORED ZONES</small>
+
+            <strong>03</strong>
+
+            <p>Sample site sectors</p>
+        </div>
+
+        <div class="mini-bars">
+            <i></i>
+            <i></i>
+            <i></i>
+        </div>
+
+    </article>
+
+
+    <!-- ALERTS TODAY -->
+    <article class="stat-card">
+
+        <div class="stat-icon violet">◷</div>
+
+        <div>
+            <small>ALERTS TODAY</small>
+
+            <strong>{{ total_today }}</strong>
+
+            <p>Sample activity</p>
+        </div>
+
+        <div class="stat-trend">+ DEMO</div>
+
+    </article>
+
+</section>
+
+
+<!-- QUICK ACTIONS -->
+<section class="quick-actions">
+
+    <div class="quick-actions-heading">
+
+        <div>
+            <span class="section-kicker">
+                QUICK ACCESS
+            </span>
+
+            <h2>What would you like to do?</h2>
+        </div>
+
+        <span class="quick-actions-label">
+            SYSTEM SHORTCUTS
+        </span>
+
+    </div>
+
+
+    <div class="quick-actions-grid">
+
+        <!-- REGISTER ALERT -->
+        <a
+            href="{{ url_for('alerts') }}"
+            class="quick-action-card"
+        >
+
+            <div class="quick-action-icon alert-action-icon">
+                <span>+</span>
+            </div>
+
+            <div class="quick-action-copy">
+                <strong>Register New Alert</strong>
+
+                <small>
+                    Add a new record to the queue
+                </small>
+            </div>
+
+            <span class="quick-action-arrow">↗</span>
+
+        </a>
+
+
+        <!-- PROCESS QUEUE -->
+        <a
+            href="{{ url_for('queue_page') }}"
+            class="quick-action-card"
+        >
+
+            <div class="quick-action-icon queue-action-icon">
+                <span>→</span>
+            </div>
+
+            <div class="quick-action-copy">
+                <strong>Process Queue</strong>
+
+                <small>
+                    Review the oldest pending alert
+                </small>
+            </div>
+
+            <span class="quick-action-arrow">↗</span>
+
+        </a>
+
+
+        <!-- SITE ZONES -->
+        <a
+            href="{{ url_for('zones') }}"
+            class="quick-action-card"
+        >
+
+            <div class="quick-action-icon zones-action-icon">
+                <span>⌖</span>
+            </div>
+
+            <div class="quick-action-copy">
+                <strong>View Site Zones</strong>
+
+                <small>
+                    Explore monitored construction areas
+                </small>
+            </div>
+
+            <span class="quick-action-arrow">↗</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD PANELS -->
+<section class="dashboard-grid">
+
+
+    <!-- AIR QUALITY OVERVIEW -->
+    <article class="panel air-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <span class="section-kicker">
+                    01 / ATMOSPHERE
+                </span>
+
+                <h2>Air Quality Overview</h2>
+            </div>
+
+            <span class="live-label">
+                <i></i>
+                SAMPLE
+            </span>
+
+        </div>
+
+
+        <div class="quality-ring">
+
+            <div>
+                <strong>72<span>%</span></strong>
+                <small>DEMO INDEX</small>
+            </div>
+
+        </div>
+
+
+        <div class="quality-legend">
+
+            <span>
+                <i class="legend-dot green"></i>
+                Low <b>—</b> sample
+            </span>
+
+            <span>
+                <i class="legend-dot amber"></i>
+                Moderate <b>—</b> sample
+            </span>
+
+            <span>
+                <i class="legend-dot red"></i>
+                High <b>—</b> sample
+            </span>
+
+        </div>
+
+
+        <!-- ILLUSTRATIVE TREND CHART -->
+        <div class="chart-wrap">
+
+            <div class="chart-label">
+                ILLUSTRATIVE TREND
+                <span>LAST 12 HRS</span>
+            </div>
+
+            <svg
+                viewBox="0 0 500 120"
+                class="trend-chart"
+                preserveAspectRatio="none"
+            >
+
+                <defs>
+                    <linearGradient
+                        id="chart-fill"
+                        x1="0"
+                        x2="0"
+                        y1="0"
+                        y2="1"
+                    >
+                        <stop
+                            offset="0"
+                            stop-color="#FFD000"
+                            stop-opacity=".35"
+                        />
+
+                        <stop
+                            offset="1"
+                            stop-color="#FFD000"
+                            stop-opacity="0"
+                        />
+                    </linearGradient>
+                </defs>
+
+                <path
+                    class="chart-area"
+                    d="M0 87 L35 68 L70 75 L105 51 L140 62 L175 43 L210 57 L245 71 L280 63 L315 47 L350 54 L385 36 L420 45 L455 27 L500 18 L500 120 L0 120Z"
+                />
+
+                <path
+                    class="chart-line"
+                    d="M0 87 L35 68 L70 75 L105 51 L140 62 L175 43 L210 57 L245 71 L280 63 L315 47 L350 54 L385 36 L420 45 L455 27 L500 18"
+                />
+
+            </svg>
+
+            <div class="chart-axis">
+                <span>06:00</span>
+                <span>12:00</span>
+                <span>18:00</span>
+                <span>00:00</span>
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- ALERT QUEUE -->
+    <article class="panel queue-preview">
+
+        <div class="panel-heading">
+
+            <div>
+                <span class="section-kicker">
+                    02 / FIFO PROCESS
+                </span>
+
+                <h2>Alert Queue</h2>
+            </div>
+
+            <span class="fifo-chip">
+                FIFO · FIRST IN, FIRST OUT
+            </span>
+
+        </div>
+
+
+        <div class="queue-stage" id="dashboard-queue">
+
+            <div class="queue-end front-end">
+                FRONT
+            </div>
+
+            <div class="queue-node high">
+                <small>#001</small>
+                <b>HIGH</b>
+                <span>Zone A</span>
+                <time>10:01 PM</time>
+            </div>
+
+            <div class="queue-arrow">›</div>
+
+            <div class="queue-node moderate">
+                <small>#002</small>
+                <b>MODERATE</b>
+                <span>Zone B</span>
+                <time>10:03 PM</time>
+            </div>
+
+            <div class="queue-arrow">›</div>
+
+            <div class="queue-node low">
+                <small>#003</small>
+                <b>LOW</b>
+                <span>Zone C</span>
+                <time>10:05 PM</time>
+            </div>
+
+            <div class="queue-end rear-end">
+                REAR
+            </div>
+
+        </div>
+
+
+        <div class="queue-note">
+            <span>ⓘ</span>
+            The oldest pending alert at the FRONT is reviewed first.
+        </div>
+
+
+        <a
+            class="panel-link"
+            href="{{ url_for('queue_page') }}"
+        >
+            OPEN QUEUE CONTROL
+            <span>↗</span>
+        </a>
+
+    </article>
+
+
+    <!-- CONSTRUCTION ZONES -->
+    <article class="panel zones-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <span class="section-kicker">
+                    03 / SITE INTELLIGENCE
+                </span>
+
+                <h2>Construction Zones</h2>
+            </div>
+
+            <a
+                href="{{ url_for('zones') }}"
+                class="text-link"
+            >
+                VIEW ALL ↗
+            </a>
+
+        </div>
+
+
+        <div class="site-map site-map-image">
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/construction-site-map.png'
+                ) }}"
+                alt="Illustrative construction site map"
+                class="construction-map-image"
+            >
+
+            <div class="map-image-overlay">
+
+                <span class="map-image-label">
+                    <i></i>
+                    SITE SECTOR OVERVIEW
+                </span>
+
+                <span class="map-image-caption">
+                    MILES / ILLUSTRATIVE SITE PLAN
+                </span>
+
+            </div>
+
+            <div class="map-status">
+                SITE MAP / SCHEMATIC
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- LATEST ALERT -->
+    <article class="panel latest-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <span class="section-kicker">
+                    04 / ATTENTION
+                </span>
+
+                <h2>Latest Alert</h2>
+            </div>
+
+            <span class="alert-tag">
+                HIGH RISK
+            </span>
+
+        </div>
+
+
+        <div class="latest-body">
+
+            <div class="latest-symbol">!</div>
+
+            <div>
+                <small>ZONE A — EXCAVATION</small>
+                <h3>Alert #001</h3>
+                <p>Sample classification: High</p>
+            </div>
+
+        </div>
+
+
+        <div class="remark-box">
+
+            <small>SAFETY REMARK</small>
+
+            <p>
+                Review site conditions and follow the construction
+                site's established safety procedures.
+            </p>
+
+        </div>
+
+
+        <a
+            class="panel-link"
+            href="{{ url_for('alerts') }}"
+        >
+            OPEN ALERT CENTER
+            <span>↗</span>
+        </a>
+
+    </article>
+
+</section>
+
+{% endblock %}
+
+
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
