@@ -1,0 +1,50 @@
+1. Install Python if you haven't already.
+2. Go to your working directory.
+3. (Recommended) Create a virtual environment:
+    python3 -m venv venv
+    source venv/bin/activate
+
+    .venv/Scripts/activate.ps1 -- for windows
+
+
+4. Install the project dependencies from the project root:
+    python -m pip install -r requirements.txt
+5. Run locally on Windows:
+    python app.py
+
+For Linux deployment, start the Flask app with Gunicorn from the project root:
+    gunicorn --bind 0.0.0.0:8000 app:app
+
+Gunicorn requires a Unix-like environment and does not run natively on
+Windows. Keep `python app.py` for local Windows development.
+
+To enable direct email delivery from the Contact form, configure the SMTP
+environment variables on the machine running the app:
+
+- SMTP_HOST: your email provider's SMTP server
+- SMTP_PORT: usually 587 for STARTTLS, or 465 for SSL (defaults to 587)
+- SMTP_USERNAME: the SMTP account username
+- SMTP_PASSWORD: the SMTP password or provider-issued app password
+- MAIL_FROM: an address permitted by your provider (may be the SMTP username)
+- SMTP_USE_SSL: set to true when using port 465; otherwise STARTTLS is used
+
+Keep SMTP credentials private and do not commit them to the project. For a
+Windows account, open Start and search for "Edit environment variables for your
+account". Add each variable under User variables there. Put each value in the
+Value field for its matching variable name; do not paste credentials into
+app.py, this README, or chat. Restart the app after saving the variables.
+
+Alternatively, for a temporary local PowerShell session, set them before
+starting the app. Replace the example values locally; never share the password:
+
+    $env:SMTP_HOST = "smtp.example.com"
+    $env:SMTP_PORT = "587"
+    $env:SMTP_USERNAME = "your-smtp-username"
+    $env:SMTP_PASSWORD = "your-provider-app-password"
+    $env:MAIL_FROM = "your-sending-address@example.com"
+    python app.py
+
+The Flask routes for the individual tools are organized as separate modules in
+the `projects` folder. The `linked_list.py`, `stack.py`,
+`queue_data_structure.py`, and `binary_tree.py` files in the project root
+contain the data structure implementations used by those tools.

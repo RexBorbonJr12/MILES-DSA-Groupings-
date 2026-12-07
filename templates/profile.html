@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Rex Anthony Borbon Jr.</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="identity" href="/" aria-label="Rex Anthony D. Borbon Jr. home">
+                <span class="avatar">RA</span>
+                <span class="identity-copy">
+                    <span class="identity-name">Rex Anthony D. Borbon Jr.</span>
+                    <span class="identity-subtitle">Computer Engineering Student</span>
+                </span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="{{ url_for('main_routes.works') }}">Works</a>
+                <a class="active" href="{{ url_for('main_routes.profile') }}" aria-current="page">Profile<span class="nav-dot" aria-hidden="true"></span></a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </header>
+
+        <main class="profile-page">
+            <section class="profile-card" aria-labelledby="profile-name">
+                <div class="profile-photo-column">
+                    <div class="profile-photo-frame">
+                        <img
+                            class="profile-photo"
+                            src="{{ url_for('static', filename='images/profile-photo.png') }}"
+                            alt="Rex Anthony Borbon Jr."
+                        >
+                        <span class="photo-accent photo-accent-one" aria-hidden="true"></span>
+                        <span class="photo-accent photo-accent-two" aria-hidden="true"></span>
+                    </div>
+                    <a class="home-download" href="{{ url_for('main_routes.download_cv') }}">My CV</a>
+                </div>
+
+                <div class="profile-details">
+                    <span class="profile-eyebrow">Hi, I am </span>
+                    <h1 id="profile-name">Rex Anthony<br>Borbon Jr.</h1>
+                    <p class="profile-role">Computer Engineering Student</p>
+                    <div class="profile-divider"></div>
+                    <p class="profile-description">
+                        I'm a Computer Engineering student in Polytechnic University of the Philippines, Sta. Mesa, Manila. 
+
+                    </p>
+                    <p class="profile-quote">"To focus, you must stop seeing what's around you."</p>
+
+                    <h2 class="social-heading">My Social Profiles</h2>
+                    <div class="social-links">
+                        <a class="social-link facebook-link" href="https://www.facebook.com/rexanthonyborbonjr/" target="_blank" rel="noopener noreferrer">
+                            <span class="social-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v2H6v4h3v6h4v-6h3.2l.8-4h-4V9c0-.7.3-1 1-1Z"></path>
+                                </svg>
+                            </span>
+                            <span>Facebook</span>
+                            <span class="social-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a class="social-link instagram-link" href="https://www.instagram.com/rx.brbn/" target="_blank" rel="noopener noreferrer">
+                            <span class="social-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <circle class="instagram-dot" cx="17.6" cy="6.8" r="1"></circle>
+                                </svg>
+                            </span>
+                            <span>Instagram</span>
+                            <span class="social-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a class="social-link github-link" href="https://github.com/RexBorbonJr12" target="_blank" rel="noopener noreferrer">
+                            <span class="social-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5.1 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.5.1 2.7.6.7 1 1.6 1 2.7 0 3.8-2.3 4.7-4.5 4.9.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z"></path>
+                                </svg>
+                            </span>
+                            <span>GitHub</span>
+                            <span class="social-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a class="social-link email-link" href="mailto:jrpogi147@gmail.com">
+                            <span class="social-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                                    <path d="m4 7 8 6 8-6"></path>
+                                </svg>
+                            </span>
+                            <span>Email</span>
+                            <span class="social-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="profile-about" aria-labelledby="about-title">
+                <div class="about-heading">
+                    <span class="profile-eyebrow">MORE ABOUT ME</span>
+                    <h2 id="about-title">About me</h2>
+                    <p>My interests and achievements</p>
+                </div>
+                <div class="about-grid">
+                    <section class="about-panel" aria-labelledby="personal-details-title">
+                        <h3 id="personal-details-title">Personal details</h3>
+                        <dl class="profile-facts">
+                            <div>
+                                <dt>Birthday</dt>
+                                <dd>July 12, 2006</dd>
+                            </div>
+                            <div>
+                                <dt>From</dt>
+                                <dd>Minuyan, Norzagaray Bulacan</dd>
+                            </div>
+                            <div class="interests-fact">
+                                <dt>Interests</dt>
+                                <dd>
+                                    <ul class="hobby-list" aria-label="My interests">
+                                        <li>Playing games</li>
+                                        <li>Cycling</li>
+                                        <li>Music</li>
+                                        <li>Watching movies/doomscrolling</li>
+                                         <li>Travelling</li>
+                                    </ul>
+                                </dd>
+                            </div>
+                        </dl>
+                        <div class="interest-photo-gallery" role="group" aria-label="Photos of my interests">
+                            <img
+                                src="{{ url_for('static', filename='images/hobbies-interests.png') }}"
+                                alt="Interest photo 1"
+                            >
+                            <img
+                                src="{{ url_for('static', filename='images/interests-photo-2.png') }}"
+                                alt="Interest photo 2"
+                            >
+                            <img
+                                src="{{ url_for('static', filename='images/interests-photo-3.png') }}"
+                                alt="Interest photo 3"
+                            >
+                        </div>
+                    </section>
+                    <section class="about-panel" aria-labelledby="achievements-title">
+                        <h3 id="achievements-title">Achievements</h3>
+                        <ul class="achievement-list">
+                            <li>
+                                <strong>With High Honors</strong>
+                                <span>Grade 12</span>
+                            </li>
+                            <li>
+                                <strong>Work Immersion Award</strong>
+                                <span>Grade 12</span>
+                            </li>
+                        </ul>
+                        <figure class="about-photo">
+                            <img
+                                src="{{ url_for('static', filename='images/grade12-achievements.png') }}"
+                                alt="Photo shared for my Grade 12 achievements"
+                            >
+                            <figcaption>Grade 12 achievements</figcaption>
+                        </figure>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

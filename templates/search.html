@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Algorithms | Anthony's Works</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="identity" href="/" aria-label="Rex Anthony D. Borbon Jr. home">
+                <span class="avatar">RA</span>
+                <span class="identity-copy">
+                    <span class="identity-name">Rex Anthony D. Borbon Jr.</span>
+                    <span class="identity-subtitle">Computer Engineering Student</span>
+                </span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a class="active" href="{{ url_for('main_routes.works') }}" aria-current="page">Works<span class="nav-dot" aria-hidden="true"></span></a>
+                <a href="/profile">Profile</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </header>
+        <main class="tool-page">
+            <a class="back-link" href="{{ url_for('main_routes.works') }}">← All tools</a>
+            <section class="tool-card search-card">
+                <span class="tool-kicker">ALGORITHMS</span>
+                <h1>Search algorithms</h1>
+                <p>Enter comma-separated integers and choose an algorithm to find the target index.</p>
+
+                <form class="search-algorithm-form" action="{{ url_for('search_project.search_tool') }}" method="post">
+                    <label for="array">Array of integers</label>
+                    <input type="text" id="array" name="array" value="{{ array_text }}" placeholder="1, 3, 5, 7, 9" required>
+
+                    <label for="target">Target value</label>
+                    <input type="text" id="target" name="target" value="{{ target_text }}" placeholder="7" required>
+
+                    <label for="search_type">Search algorithm</label>
+                    <select id="search_type" name="search_type">
+                        {% for key, details in algorithms.items() %}
+                        <option value="{{ key }}"{% if search_type == key %} selected{% endif %}>{{ details[0] }} Search</option>
+                        {% endfor %}
+                    </select>
+
+                    <button class="cta primary" type="submit">Run search</button>
+                </form>
+
+                {% if error %}
+                <p class="structure-message search-error" role="alert">{{ error }}</p>
+                {% elif result is not none %}
+                <div class="search-result" role="status">
+                    {% if result >= 0 %}
+                    <p><strong>Target found at index:</strong> {{ result }}</p>
+                    {% else %}
+                    <p><strong>Target not found.</strong></p>
+                    {% endif %}
+                    {% if execution_time is not none %}
+                    <p><strong>Execution time:</strong> {{ '%.6f'|format(execution_time) }} ms</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <section class="search-visualizer" aria-labelledby="search-visualizer-title">
+                    <div class="search-visualizer-heading">
+                        <div>
+                            <span class="tool-kicker">STEP-BY-STEP</span>
+                            <h2 id="search-visualizer-title">How this search works</h2>
+                        </div>
+                        <span class="search-step-count" id="search-step-count" aria-live="polite">Ready</span>
+                    </div>
+                    <div class="search-array-scroll">
+                        <div class="search-array" id="search-array" role="img" aria-label="Search array visualization"></div>
+                    </div>
+                    <p class="search-step-message" id="search-step-message" aria-live="polite">
+                        {% if result is not none %}Press Play or Step to follow the selected algorithm.{% else %}Run a search to animate the comparison steps.{% endif %}
+                    </p>
+                    <div class="search-controls" aria-label="Animation controls">
+                        <button class="cta secondary" id="search-reset" type="button">Reset</button>
+                        <button class="cta secondary" id="search-step" type="button"{% if result is none %} disabled{% endif %}>Step</button>
+                        <button class="cta primary" id="search-play" type="button"{% if result is none %} disabled{% endif %}>Play</button>
+                        <label for="search-speed">Speed</label>
+                        <input id="search-speed" type="range" min="1" max="5" value="3">
+                    </div>
+                </section>
+
+                <section class="search-comparison" aria-labelledby="search-comparison-title">
+                    <span class="tool-kicker">COMPARE</span>
+                    <h2 id="search-comparison-title">Search type differences</h2>
+                    <div class="search-comparison-grid">
+                        {% for key, details in comparison.items() %}
+                        <article class="search-comparison-card{% if search_type == key %} is-selected{% endif %}">
+                            <h3>{{ algorithms[key][0] }} search</h3>
+                            <p>{{ details[0] }}</p>
+                            <dl>
+                                <div><dt>Average time</dt><dd>{{ details[1] }}</dd></div>
+                                <div><dt>Extra space</dt><dd>{{ details[2] }}</dd></div>
+                                <div><dt>Requires</dt><dd>{{ details[3] }}</dd></div>
+                            </dl>
+                        </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <script id="search-visualization-data" type="application/json">{{ {
+                    'values': visualization_values,
+                    'source_length': visualization_source_length,
+                    'steps': steps,
+                    'target': target_text
+                }|tojson }}</script>
+                <script src="{{ url_for('static', filename='js animations/search.js') }}" defer></script>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

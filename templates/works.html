@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Works | Anthony's Works</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="identity" href="/" aria-label="Rex Anthony D. Borbon Jr. home">
+                <span class="avatar">RA</span>
+                <span class="identity-copy">
+                    <span class="identity-name">Rex Anthony D. Borbon Jr.</span>
+                    <span class="identity-subtitle">Computer Engineering Student</span>
+                </span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a class="active" href="{{ url_for('main_routes.works') }}" aria-current="page">Works<span class="nav-dot" aria-hidden="true"></span></a>
+                <a href="/profile">Profile</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </header>
+        <main class="works-page">
+            <div class="works-heading">
+                <span class="tool-kicker">Rex</span>
+                <h1>Simple tools, ready to use.</h1>
+                <p>Choose a tool to get started.</p>
+            </div>
+            <section class="tool-grid" aria-label="Available tools">
+                <a class="tool-tile" href="{{ url_for('uppercase_project.uppercase') }}">
+                    <span class="tile-icon tile-blue">Aa</span>
+                    <span class="tile-type">TEXT</span>
+                    <h2>Uppercase converter</h2>
+                    <p>Convert text to uppercase letters in an instant.</p>
+                    <span class="tile-link">Open tool <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="tool-tile" href="{{ url_for('circle_project.acircle') }}">
+                    <span class="tile-icon tile-yellow">○</span>
+                    <span class="tile-type">GEOMETRY</span>
+                    <h2>Area of a circle</h2>
+                    <p>Find a circle's area from its radius.</p>
+                    <span class="tile-link">Open tool <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="tool-tile" href="{{ url_for('triangle_project.atriangle') }}">
+                    <span class="tile-icon tile-purple">△</span>
+                    <span class="tile-type">GEOMETRY</span>
+                    <h2>Area of a triangle</h2>
+                    <p>Calculate a triangle's area from its base and height.</p>
+                    <span class="tile-link">Open tool <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="tool-tile" href="{{ url_for('linked_list_project.linked_list_tool') }}">
+                    <span class="tile-icon tile-blue">↔</span>
+                    <span class="tile-type">DATA STRUCTURES</span>
+                    <h2>Linked list</h2>
+                    <p>Add values at either end, search the list, and see the node order.</p>
+                    <span class="tile-link">Open tool <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="tool-tile" href="{{ url_for('stack_project.stack_tool') }}">
+                    <span class="tile-icon tile-purple">▤</span>
+                    <span class="tile-type">DATA STRUCTURES</span>
+                    <h2>Stack</h2>
+                    <p>Practice push, pop, and peek with a visual top-to-bottom stack.</p>
+                    <span class="tile-link">Open tool <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="tool-tile" href="{{ url_for('queue_project.queue_tool') }}">
+                    <span class="tile-icon tile-blue">⇥</span>
+                    <span class="tile-type">DATA STRUCTURES</span>
+                    <h2>Queue</h2>
+                    <p>Practice enqueue and dequeue with a visual front-to-rear queue.</p>
+                    <span class="tile-link">Open tool <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="tool-tile" href="{{ url_for('binary_tree_project.binary_tree_tool') }}">
+                    <span class="tile-icon tile-purple">⑂</span>
+                    <span class="tile-type">DATA STRUCTURES</span>
+                    <h2>Binary tree</h2>
+                    <p>Insert and search integer values, then explore tree traversals.</p>
+                    <span class="tile-link">Open tool <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="tool-tile" href="{{ url_for('search_project.search_tool') }}">
+                    <span class="tile-icon tile-yellow">⌕</span>
+                    <span class="tile-type">ALGORITHMS</span>
+                    <h2>Search algorithms</h2>
+                    <p>Try linear, binary, ternary, jump, interpolation, and exponential search.</p>
+                    <span class="tile-link">Open tool <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="tool-tile" href="{{ url_for('sorting_project.sorting_tool') }}">
+                    <span class="tile-icon tile-blue">↕</span>
+                    <span class="tile-type">ALGORITHMS</span>
+                    <h2>Sorting algorithms</h2>
+                    <p>Sort integer lists with bubble, selection, insertion, quick, heap, or merge sort.</p>
+                    <span class="tile-link">Open tool <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="tool-tile" href="{{ url_for('infix_to_postfix_project.infix_to_postfix_tool') }}">
+                    <span class="tile-icon tile-purple">→</span>
+                    <span class="tile-type">ALGORITHMS</span>
+                    <h2>Infix to Postfix</h2>
+                    <p>Convert expressions with operators, variables, and parentheses.</p>
+                    <span class="tile-link">Open tool <span aria-hidden="true">→</span></span>
+                </a>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

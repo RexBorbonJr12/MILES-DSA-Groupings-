@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack | Anthony's Works</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="identity" href="/" aria-label="Rex Anthony D. Borbon Jr. home">
+                <span class="avatar">RA</span>
+                <span class="identity-copy">
+                    <span class="identity-name">Rex Anthony D. Borbon Jr.</span>
+                    <span class="identity-subtitle">Computer Engineering Student</span>
+                </span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a class="active" href="{{ url_for('main_routes.works') }}" aria-current="page">Works<span class="nav-dot" aria-hidden="true"></span></a>
+                <a href="/profile">Profile</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </header>
+        <main class="tool-page">
+            <a class="back-link" href="{{ url_for('main_routes.works') }}">← All tools</a>
+            <section class="tool-card data-structure-card">
+                <span class="tool-kicker">DATA STRUCTURE</span>
+                <h1>Stack</h1>
+                <p>A last-in, first-out structure. Push to the top, pop from the top, or peek without removing.</p>
+
+                <form class="structure-form" action="{{ url_for('stack_project.stack_tool') }}" method="post">
+                    {% for item in items %}<input type="hidden" name="items" value="{{ item }}">{% endfor %}
+                    <label for="stack-value">Value to push</label>
+                    <input type="text" id="stack-value" name="value" maxlength="200" placeholder="Enter a value" value="{{ value }}">
+                    <div class="structure-actions">
+                        <button class="cta primary" type="submit" name="action" value="push">Push</button>
+                        <button class="cta secondary" type="submit" name="action" value="pop">Pop</button>
+                        <button class="cta secondary" type="submit" name="action" value="peek">Peek</button>
+                    </div>
+                </form>
+
+                {% if message %}
+                <p class="structure-message" role="status">{{ message }}</p>
+                {% endif %}
+
+                <section class="structure-visual stack-visual" aria-label="Stack contents, top to bottom">
+                    <div class="structure-heading">
+                        <h2>Stack contents</h2>
+                        <span>{{ items|length }} item{% if items|length != 1 %}s{% endif %}</span>
+                    </div>
+                    {% if items %}
+                    <ol class="stack-items">
+                        {% for item in items %}
+                        <li class="stack-item">{% if loop.first %}<strong>TOP</strong>{% endif %}<span>{{ item }}</span></li>
+                        {% endfor %}
+                    </ol>
+                    {% else %}
+                    <p class="empty-structure">The stack is empty. Push a value to begin.</p>
+                    {% endif %}
+                    <form action="{{ url_for('stack_project.stack_tool') }}" method="post">
+                        <button class="clear-button" type="submit" name="action" value="clear">Clear stack</button>
+                    </form>
+                </section>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
