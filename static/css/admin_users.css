@@ -1,0 +1,715 @@
+/* =========================================
+   MILES — ADMIN ACCOUNT MANAGEMENT
+   INDUSTRIAL COMMAND THEME
+========================================= */
+
+.admin-page {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 28px 30px 40px;
+    color: #f4f4f4;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.admin-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.admin-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a4a4a4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.admin-eyebrow-line {
+    display: inline-block;
+    width: 25px;
+    height: 2px;
+    background: #ffd000;
+    box-shadow: 0 0 10px rgba(255, 208, 0, 0.5);
+}
+
+.admin-header h1 {
+    margin: 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(25px, 3vw, 40px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.admin-header h1 span {
+    color: #ffd000;
+}
+
+.admin-description {
+    margin: 12px 0 0;
+    color: #858585;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.admin-header-tag {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 15px;
+    border: 1px solid rgba(255, 208, 0, 0.2);
+    border-radius: 6px;
+    background: rgba(255, 208, 0, 0.04);
+    color: #d8bd50;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.admin-tag-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffd000;
+    box-shadow: 0 0 9px rgba(255, 208, 0, 0.6);
+}
+
+
+/* =========================================
+   FLASH MESSAGES
+========================================= */
+
+.admin-flash-area {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.admin-flash {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1px solid #303030;
+    border-radius: 7px;
+    background: #131414;
+    color: #d5d5d5;
+    font-size: 12px;
+}
+
+.admin-flash.success {
+    border-color: rgba(57, 201, 120, 0.3);
+}
+
+.admin-flash.error {
+    border-color: rgba(240, 68, 56, 0.35);
+}
+
+.flash-mark {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: rgba(255, 208, 0, 0.1);
+    color: #ffd000;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.account-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.account-stat {
+    position: relative;
+    overflow: hidden;
+    min-height: 145px;
+    padding: 21px 23px;
+    border: 1px solid #252525;
+    border-radius: 10px;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,0.025), transparent 65%),
+        #111212;
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.account-stat:hover {
+    transform: translateY(-3px);
+    border-color: #3a3a3a;
+}
+
+.account-stat::after {
+    content: "";
+    position: absolute;
+    right: -35px;
+    bottom: -55px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    opacity: 0.07;
+    pointer-events: none;
+}
+
+.pending-stat::after {
+    background: #ffd000;
+}
+
+.approved-stat::after {
+    background: #39c978;
+}
+
+.rejected-stat::after {
+    background: #f04438;
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-label {
+    color: #858585;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 7px;
+    background: rgba(255,255,255,0.04);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.pending-stat .stat-icon {
+    color: #ffd000;
+}
+
+.approved-stat .stat-icon {
+    color: #39c978;
+}
+
+.rejected-stat .stat-icon {
+    color: #f04438;
+}
+
+.stat-number {
+    margin-top: 12px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 35px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.pending-stat .stat-number {
+    color: #ffd000;
+}
+
+.approved-stat .stat-number {
+    color: #39c978;
+}
+
+.rejected-stat .stat-number {
+    color: #f04438;
+}
+
+.stat-foot {
+    margin-top: 12px;
+    color: #666;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   EMPLOYEE DIRECTORY PANEL
+========================================= */
+
+.accounts-panel {
+    overflow: hidden;
+    border: 1px solid #252525;
+    border-radius: 10px;
+    background: #101111;
+}
+
+.accounts-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 25px;
+    border-bottom: 1px solid #252525;
+    background:
+        linear-gradient(110deg, rgba(255,208,0,0.035), transparent 50%),
+        #121313;
+}
+
+.panel-kicker {
+    color: #ffd000;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    margin-bottom: 9px;
+}
+
+.accounts-panel-header h2 {
+    margin: 0;
+    color: #f1f1f1;
+    font-family: "Orbitron", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.accounts-panel-header p {
+    margin: 9px 0 0;
+    color: #777;
+    font-size: 12px;
+}
+
+.account-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.account-total span {
+    color: #ffd000;
+    font-family: "Orbitron", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.account-total small {
+    color: #656565;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+.accounts-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.accounts-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.accounts-table thead {
+    background: #151616;
+}
+
+.accounts-table th {
+    padding: 15px 18px;
+    color: #777;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #252525;
+}
+
+.accounts-table td {
+    padding: 17px 18px;
+    border-bottom: 1px solid #202121;
+    vertical-align: middle;
+}
+
+.accounts-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.accounts-table tbody tr:hover {
+    background: rgba(255, 208, 0, 0.025);
+}
+
+.accounts-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.action-heading {
+    text-align: right !important;
+}
+
+
+/* =========================================
+   EMPLOYEE INFORMATION
+========================================= */
+
+.employee-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+}
+
+.employee-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(255, 208, 0, 0.25);
+    border-radius: 9px;
+    background: rgba(255, 208, 0, 0.07);
+    color: #ffd000;
+    font-family: "Orbitron", sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.employee-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.employee-details strong {
+    color: #e9e9e9;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.employee-details span {
+    color: #a1a1a1;
+    font-size: 10px;
+}
+
+.employee-details small {
+    color: #656565;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.department-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 120px;
+}
+
+.department-cell strong {
+    color: #c9c9c9;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.department-cell small {
+    color: #686868;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   STATUS PILLS
+========================================= */
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+}
+
+.status-pill > span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+}
+
+.status-pill.verified {
+    border-color: rgba(57, 201, 120, 0.2);
+    background: rgba(57, 201, 120, 0.06);
+    color: #39c978;
+}
+
+.status-pill.verified > span {
+    background: #39c978;
+}
+
+.status-pill.unverified {
+    border-color: rgba(255, 157, 0, 0.2);
+    background: rgba(255, 157, 0, 0.06);
+    color: #ff9d00;
+}
+
+.status-pill.unverified > span {
+    background: #ff9d00;
+}
+
+.status-pill.pending {
+    border-color: rgba(255, 208, 0, 0.2);
+    background: rgba(255, 208, 0, 0.06);
+    color: #ffd000;
+}
+
+.status-pill.pending > span {
+    background: #ffd000;
+}
+
+.status-pill.approved {
+    border-color: rgba(57, 201, 120, 0.2);
+    background: rgba(57, 201, 120, 0.06);
+    color: #39c978;
+}
+
+.status-pill.approved > span {
+    background: #39c978;
+}
+
+.status-pill.rejected {
+    border-color: rgba(240, 68, 56, 0.2);
+    background: rgba(240, 68, 56, 0.06);
+    color: #f04438;
+}
+
+.status-pill.rejected > span {
+    background: #f04438;
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.account-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    min-width: 160px;
+}
+
+.account-actions form {
+    margin: 0;
+}
+
+.account-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.account-action:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.approve-btn {
+    border-color: rgba(255, 208, 0, 0.3);
+    background: rgba(255, 208, 0, 0.09);
+    color: #ffd000;
+}
+
+.approve-btn:hover:not(:disabled) {
+    border-color: #ffd000;
+    background: rgba(255, 208, 0, 0.16);
+}
+
+.reject-btn {
+    border-color: rgba(240, 68, 56, 0.25);
+    background: rgba(240, 68, 56, 0.07);
+    color: #f04438;
+}
+
+.reject-btn:hover:not(:disabled) {
+    border-color: #f04438;
+    background: rgba(240, 68, 56, 0.15);
+}
+
+.account-action:disabled,
+.account-action.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.action-complete {
+    color: #555;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-accounts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 17px;
+    border: 1px solid rgba(255, 208, 0, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 208, 0, 0.04);
+    color: #ffd000;
+    font-size: 25px;
+}
+
+.empty-accounts h3 {
+    margin: 0;
+    color: #d7d7d7;
+    font-family: "Orbitron", sans-serif;
+    font-size: 13px;
+}
+
+.empty-accounts p {
+    margin: 10px 0 0;
+    color: #707070;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   PANEL FOOTER
+========================================= */
+
+.accounts-panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 22px;
+    border-top: 1px solid #252525;
+    background: #121313;
+    color: #555;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+    .admin-page {
+        padding: 24px 20px 35px;
+    }
+
+    .accounts-table th,
+    .accounts-table td {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-header-tag {
+        align-self: flex-start;
+    }
+
+    .account-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .account-stat {
+        min-height: 125px;
+    }
+
+    .accounts-panel-header {
+        padding: 20px;
+    }
+
+    .accounts-panel-header h2 {
+        font-size: 15px;
+    }
+
+    .accounts-panel-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+    .admin-page {
+        padding: 20px 12px 30px;
+    }
+
+    .admin-header h1 {
+        font-size: 25px;
+    }
+
+    .admin-description {
+        font-size: 12px;
+    }
+
+    .accounts-panel-header {
+        gap: 12px;
+    }
+
+    .account-total span {
+        font-size: 21px;
+    }
+}

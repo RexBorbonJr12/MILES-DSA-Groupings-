@@ -1,0 +1,31 @@
+
+{% extends 'base.html' %}
+
+{% block title %}MILES — Approval Pending{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pending.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="login-page">
+    <div class="login-card">
+        <div class="login-eyebrow">MILES / ACCESS CONTROL</div>
+
+        <h1>ACCESS <span>PENDING</span></h1>
+
+        <p class="login-subtitle">
+            Your email has been verified. Your employee account is waiting
+            for approval from the MILES site administrator.
+        </p>
+
+        <div class="login-security">
+            EMPLOYEE: {{ session.get('employee_no', 'NOT SIGNED IN') }}
+        </div>
+
+        <a class="login-submit" href="{{ url_for('auth.login') }}">
+            RETURN TO LOGIN →
+        </a>
+    </div>
+</section>
+{% endblock %}
