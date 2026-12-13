@@ -1,0 +1,269 @@
+
+{% extends 'base.html' %}
+
+{% block title %}MILES — Site Zones{% endblock %}
+
+{% block page_css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/zones.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADING -->
+<section class="page-heading zones-heading">
+
+    <div>
+        <div class="eyebrow">
+            SITE INTELLIGENCE / 03
+        </div>
+
+        <h1>
+            MONITORED <em>ZONES</em>
+        </h1>
+
+        <p>
+            Schematic construction-site sectors with illustrative
+            air-quality records.
+        </p>
+    </div>
+
+    <span class="page-orb zones-heading-orb">
+        ⌖
+    </span>
+
+</section>
+
+
+<!-- CONSTRUCTION SITE MAP -->
+<section class="panel large-map-panel zones-map-panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <span class="section-kicker">
+                SECTOR OVERVIEW
+            </span>
+
+            <h2>Construction Site Schematic</h2>
+        </div>
+
+        <span class="live-label">
+            <i></i>
+            SAMPLE MAP
+        </span>
+
+    </div>
+
+
+    <!-- ANIMATED SITE MAP -->
+    <div class="large-site-map image-site-map zones-map-stage">
+
+        <!-- Existing site image -->
+        <img
+            src="{{ url_for(
+                'static',
+                filename='images/construction-site-map.png'
+            ) }}"
+            alt="Illustrative construction site map showing Zone A excavation, Zone B drilling, and Zone C material handling"
+            class="construction-map-image"
+        >
+
+
+        <!-- Animated overlay effects -->
+        <div
+            class="zones-map-effects"
+            aria-hidden="true"
+        >
+
+            <div class="zones-map-scan"></div>
+
+            <div class="zones-map-vignette"></div>
+
+            <div class="zones-map-particles"></div>
+
+            <div class="zones-map-crosshair crosshair-one">
+                +
+            </div>
+
+            <div class="zones-map-crosshair crosshair-two">
+                +
+            </div>
+
+            <div class="zones-map-crosshair crosshair-three">
+                +
+            </div>
+
+        </div>
+
+
+        <!-- Animated zone markers -->
+        <div class="zones-map-markers">
+
+            <div class="zone-map-marker marker-a">
+                <span class="marker-pulse"></span>
+                <span class="marker-core">A</span>
+                <span class="marker-label">ZONE A</span>
+            </div>
+
+            <div class="zone-map-marker marker-b">
+                <span class="marker-pulse"></span>
+                <span class="marker-core">B</span>
+                <span class="marker-label">ZONE B</span>
+            </div>
+
+            <div class="zone-map-marker marker-c">
+                <span class="marker-pulse"></span>
+                <span class="marker-core">C</span>
+                <span class="marker-label">ZONE C</span>
+            </div>
+
+        </div>
+
+
+        <!-- Map status -->
+        <div class="zones-map-live-status">
+            <span class="zones-live-dot"></span>
+            VISUAL SCAN ACTIVE
+        </div>
+
+
+        <div class="map-footer-label">
+            MILES / SITE PLAN IS ILLUSTRATIVE
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ZONE INFORMATION CARDS -->
+<section class="zone-card-grid zones-animated-cards">
+
+    <!-- ZONE A -->
+    <article class="panel zone-card zone-card-a">
+
+        <div class="zone-card-top">
+            <span class="zone-badge high">
+                ZONE A
+            </span>
+
+            <span class="zone-card-indicator">
+                <i></i>
+                HIGH
+            </span>
+        </div>
+
+        <h2>Excavation</h2>
+
+        <p>Dust-generating activity area</p>
+
+        <div class="zone-reading">
+            <strong data-zone-value="152">152</strong>
+
+            <span>
+                Sample index
+                <br>
+                <b>High</b>
+            </span>
+        </div>
+
+        <a href="{{ url_for('pages.alerts') }}">
+            REGISTER ALERT <span>↗</span>
+        </a>
+
+    </article>
+
+
+    <!-- ZONE B -->
+    <article class="panel zone-card zone-card-b">
+
+        <div class="zone-card-top">
+            <span class="zone-badge moderate">
+                ZONE B
+            </span>
+
+            <span class="zone-card-indicator">
+                <i></i>
+                MODERATE
+            </span>
+        </div>
+
+        <h2>Drilling</h2>
+
+        <p>Construction drilling area</p>
+
+        <div class="zone-reading">
+            <strong data-zone-value="68">68</strong>
+
+            <span>
+                Sample index
+                <br>
+                <b>Moderate</b>
+            </span>
+        </div>
+
+        <a href="{{ url_for('pages.alerts') }}">
+            REGISTER ALERT <span>↗</span>
+        </a>
+
+    </article>
+
+
+    <!-- ZONE C -->
+    <article class="panel zone-card zone-card-c">
+
+        <div class="zone-card-top">
+            <span class="zone-badge low">
+                ZONE C
+            </span>
+
+            <span class="zone-card-indicator">
+                <i></i>
+                LOW
+            </span>
+        </div>
+
+        <h2>Material Handling</h2>
+
+        <p>Material transfer area</p>
+
+        <div class="zone-reading">
+            <strong data-zone-value="42">42</strong>
+
+            <span>
+                Sample index
+                <br>
+                <b>Low</b>
+            </span>
+        </div>
+
+        <a href="{{ url_for('pages.alerts') }}">
+            REGISTER ALERT <span>↗</span>
+        </a>
+
+    </article>
+
+</section>
+
+
+<!-- MAP FOOTNOTE -->
+<div class="zones-page-footnote">
+    <span>
+        <i></i>
+        MILES / SITE ZONE VISUALIZATION
+    </span>
+
+    <span>
+        SAMPLE DATA · DEMO ONLY
+    </span>
+</div>
+
+{% endblock %}
+
+
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/zones.js') }}"></script>
+{% endblock %}

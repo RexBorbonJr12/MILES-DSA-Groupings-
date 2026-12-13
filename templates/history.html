@@ -1,0 +1,292 @@
+
+{% extends 'base.html' %}
+
+{% block title %}MILES — Alert History{% endblock %}
+
+{% block page_css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/history.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADING -->
+<section class="page-heading history-heading">
+
+    <div>
+        <div class="eyebrow">
+            RECORD ARCHIVE / 04
+        </div>
+
+        <h1>
+            ALERT <em>HISTORY</em>
+        </h1>
+
+        <p>
+            Review processed alerts and track completed queue records.
+        </p>
+    </div>
+
+    <div class="history-heading-icon">
+        ◷
+    </div>
+
+</section>
+
+
+<!-- HISTORY SUMMARY -->
+<section class="history-summary-grid">
+
+    <article class="panel history-summary-card">
+
+        <div class="history-summary-icon total-icon">
+            ≡
+        </div>
+
+        <div>
+            <span>TOTAL PROCESSED</span>
+
+            <strong id="history-total">
+                0
+            </strong>
+
+            <small>Archived alert records</small>
+        </div>
+
+    </article>
+
+
+    <article class="panel history-summary-card">
+
+        <div class="history-summary-icon high-icon">
+            !
+        </div>
+
+        <div>
+            <span>HIGH CLASSIFICATION</span>
+
+            <strong id="history-high">
+                0
+            </strong>
+
+            <small>Processed high alerts</small>
+        </div>
+
+    </article>
+
+
+    <article class="panel history-summary-card">
+
+        <div class="history-summary-icon moderate-icon">
+            ◈
+        </div>
+
+        <div>
+            <span>MODERATE CLASSIFICATION</span>
+
+            <strong id="history-moderate">
+                0
+            </strong>
+
+            <small>Processed moderate alerts</small>
+        </div>
+
+    </article>
+
+
+    <article class="panel history-summary-card">
+
+        <div class="history-summary-icon low-icon">
+            ✓
+        </div>
+
+        <div>
+            <span>LOW CLASSIFICATION</span>
+
+            <strong id="history-low">
+                0
+            </strong>
+
+            <small>Processed low alerts</small>
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- ACTIVITY ARCHIVE -->
+<section class="panel history-panel">
+
+    <div class="panel-heading history-panel-heading">
+
+        <div>
+            <span class="section-kicker">
+                PROCESSED RECORDS
+            </span>
+
+            <h2>Activity Archive</h2>
+
+            <p>
+                Queue records processed from the FRONT.
+            </p>
+        </div>
+
+        <span class="count-chip" id="history-count">
+            0 RECORDS
+        </span>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTERS -->
+    <div class="history-toolbar">
+
+        <div class="history-search">
+
+            <span>⌕</span>
+
+            <input
+                type="search"
+                id="history-search"
+                placeholder="Search alert ID or zone..."
+                aria-label="Search alert history"
+            >
+
+        </div>
+
+
+        <div class="history-filters">
+
+            <button
+                type="button"
+                class="history-filter active"
+                data-filter="all"
+            >
+                ALL
+            </button>
+
+            <button
+                type="button"
+                class="history-filter"
+                data-filter="high"
+            >
+                HIGH
+            </button>
+
+            <button
+                type="button"
+                class="history-filter"
+                data-filter="moderate"
+            >
+                MODERATE
+            </button>
+
+            <button
+                type="button"
+                class="history-filter"
+                data-filter="low"
+            >
+                LOW
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ARCHIVE STATUS -->
+    <div class="history-archive-status">
+
+        <div class="history-status-left">
+            <span class="history-status-dot"></span>
+
+            <span>
+                ARCHIVE STATUS
+            </span>
+
+            <strong id="history-status">
+                LOADING RECORDS
+            </strong>
+        </div>
+
+        <span class="history-demo-label">
+            DEMO SESSION
+        </span>
+
+    </div>
+
+
+    <!-- HISTORY TABLE -->
+    <div class="history-table-wrap">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>ALERT ID</th>
+                    <th>ZONE</th>
+                    <th>CLASSIFICATION</th>
+                    <th>RECEIVED</th>
+                    <th>PROCESSED</th>
+                </tr>
+            </thead>
+
+            <tbody id="history-body">
+
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        Loading processed alert records...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ARCHIVE FOOTER -->
+    <div class="history-panel-footer">
+
+        <span>
+            FIFO ARCHIVE
+        </span>
+
+        <span>
+            OLDEST ALERT PROCESSED FIRST
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- HISTORY NOTE -->
+<section class="history-note">
+
+    <div class="history-note-icon">
+        i
+    </div>
+
+    <div>
+        <strong>About this archive</strong>
+
+        <p>
+            Records appear here after they are processed from the
+            FRONT of the queue. This prototype stores demo-session
+            records and does not represent a permanent database.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

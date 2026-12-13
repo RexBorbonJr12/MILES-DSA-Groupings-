@@ -1,0 +1,400 @@
+.large-map-panel {
+    margin-bottom: 16px;
+}
+
+.large-site-map {
+    height: 370px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at 50% 50%,
+        #493D16,
+        #120F0A 75%
+    );
+}
+
+.large-site-map .map-grid {
+    background-size: 38px 38px;
+    transform: perspective(500px) rotateX(38deg) scale(1.4);
+}
+
+.zone-building {
+    position: absolute;
+    z-index: 2;
+    min-width: 145px;
+    padding: 18px 17px;
+    background: linear-gradient(145deg, #29230F, #120F0A);
+    border: 1px solid #FFD00060;
+    box-shadow: 0 10px 35px #0008, 0 0 24px #FFD00010;
+    transform: skewY(-7deg);
+    display: grid;
+    gap: 8px;
+}
+
+.zone-building b {
+    font: 700 11px Orbitron, sans-serif;
+}
+
+.zone-building > small {
+    font-size: 8px;
+    color: #C6BEA4;
+    letter-spacing: 1px;
+}
+
+.zone-building strong {
+    font: 700 23px Orbitron, sans-serif;
+    color: #FFF0A6;
+    margin-top: 7px;
+}
+
+.zone-building strong small {
+    font: 8px Inter, sans-serif;
+    color: #A99A6B;
+}
+
+.z-a {
+    left: 12%;
+    top: 24%;
+}
+
+.z-b {
+    right: 14%;
+    top: 17%;
+    border-color: #FF9D0055;
+}
+
+.z-c {
+    left: 42%;
+    bottom: 13%;
+    border-color: #39C97855;
+}
+
+.zone-pin {
+    position: absolute;
+    top: -17px;
+    left: -12px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #110F08;
+    font: 700 10px Orbitron, sans-serif;
+}
+
+.zone-pin.high {
+    background: var(--red);
+}
+
+.zone-pin.moderate {
+    background: var(--amber);
+}
+
+.zone-pin.low {
+    background: var(--green);
+}
+
+.map-outline {
+    position: absolute;
+    inset: 13% 8%;
+    border: 1px dashed #FFD00050;
+    transform: skewY(-7deg);
+    pointer-events: none;
+}
+
+.map-footer-label {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    color: #A99A6B;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.zone-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.zone-card {
+    padding: 22px;
+}
+
+.zone-badge {
+    display: inline-block;
+    font: 700 9px Orbitron, sans-serif;
+    padding: 7px 9px;
+    border-radius: 5px;
+}
+
+.zone-badge.high {
+    color: var(--red);
+    background: #F0443815;
+    border: 1px solid #F0443835;
+}
+
+.zone-badge.moderate {
+    color: var(--amber);
+    background: #FF9D0015;
+    border: 1px solid #FF9D0035;
+}
+
+.zone-badge.low {
+    color: var(--green);
+    background: #39C97815;
+    border: 1px solid #39C97835;
+}
+
+.zone-card h2 {
+    margin: 15px 0 7px !important;
+}
+
+.zone-card > p {
+    color: #A99A6B;
+    font-size: 10px;
+    margin: 0;
+}
+
+.zone-reading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.zone-reading > strong {
+    font: 700 30px Orbitron, sans-serif;
+}
+
+.zone-reading span {
+    font-size: 9px;
+    color: #A99A6B;
+    line-height: 1.5;
+}
+
+.zone-reading span b {
+    color: #FFE066;
+}
+
+.zone-card > a {
+    display: block;
+    padding-top: 14px;
+    border-top: 1px solid #ffffff0b;
+    color: #FFE066;
+    text-decoration: none;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+@media(max-width:900px) {
+    .zone-card-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .large-site-map {
+        height: 310px;
+    }
+}
+
+@media(max-width:600px) {
+    .zone-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .large-site-map {
+        height: 280px;
+    }
+
+    .zone-building {
+        min-width: 110px;
+        padding: 13px;
+    }
+
+    .z-a {
+        left: 5%;
+    }
+
+    .z-b {
+        right: 4%;
+    }
+
+    .z-c {
+        left: 33%;
+    }
+
+    .zone-building strong {
+        font-size: 18px;
+    }
+}
+
+
+/* =========================================
+   CONSTRUCTION SITE MAP IMAGE
+========================================= */
+
+.image-site-map {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #090A0B;
+}
+
+.construction-map-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+/* Subtle zoom effect */
+.image-site-map:hover .construction-map-image {
+    transform: scale(1.015);
+}
+
+/* Map footer label */
+.image-site-map .map-footer-label {
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    z-index: 2;
+    color: #A69B70;
+    font-size: 8px;
+    letter-spacing: 1.2px;
+    text-shadow: 0 1px 5px #000;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+    .image-site-map {
+        overflow-x: auto;
+    }
+
+    .construction-map-image {
+        min-width: 700px;
+    }
+}
+
+/* =========================================
+   ANIMATED CONSTRUCTION SITE MAP
+========================================= */
+
+/* Keep the site image inside its map container */
+.image-site-map {
+    isolation: isolate;
+    border: 1px solid #FFD00035;
+    box-shadow:
+        inset 0 0 35px #FFD00008,
+        0 0 25px #00000040;
+}
+
+/* Cinematic slow zoom */
+.construction-map-image {
+    transform-origin: center;
+    animation: site-map-zoom 18s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+/* Moving scan line */
+.image-site-map::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        #FFD00008 45%,
+        #FFD00030 50%,
+        #FFD00008 55%,
+        transparent 100%
+    );
+
+    background-size: 100% 220%;
+    animation: site-map-scan 7s linear infinite;
+    opacity: 0.65;
+}
+
+/* Animated hazard border glow */
+.image-site-map::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    border: 1px solid #FFD00035;
+    box-shadow:
+        inset 0 0 20px #FFD00008,
+        0 0 18px #FFD00008;
+
+    animation: site-map-border 4s ease-in-out infinite;
+}
+
+/* Keep the map caption above effects */
+.image-site-map .map-footer-label {
+    z-index: 3;
+    padding: 7px 10px;
+    border: 1px solid #FFD00025;
+    background: #090A0BBA;
+    backdrop-filter: blur(6px);
+}
+
+/* =========================================
+   ANIMATION KEYFRAMES
+========================================= */
+
+@keyframes site-map-zoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.045);
+    }
+}
+
+@keyframes site-map-scan {
+    from {
+        background-position: 0 -120%;
+    }
+
+    to {
+        background-position: 0 120%;
+    }
+}
+
+@keyframes site-map-border {
+    0%, 100% {
+        border-color: #FFD00025;
+        box-shadow:
+            inset 0 0 20px #FFD00005,
+            0 0 12px #FFD00005;
+    }
+
+    50% {
+        border-color: #FFD00065;
+        box-shadow:
+            inset 0 0 28px #FFD0000D,
+            0 0 22px #FFD00012;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .construction-map-image,
+    .image-site-map::before,
+    .image-site-map::after {
+        animation: none;
+    }
+
+    .construction-map-image {
+        transform: none;
+    }
+}
